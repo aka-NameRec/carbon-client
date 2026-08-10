@@ -18,6 +18,11 @@ from carbon_client.client import DEFAULT_BASE_URL, CarbonClient, CarbonError
 app = typer.Typer(add_completion=False, help="Send Carbon notifications from the command line.")
 
 
+@app.callback()
+def _main() -> None:
+    """Carbon-client command group."""
+
+
 @app.command()
 def send(
     source: str = typer.Option(..., help="Message source, lowercase [a-z0-9-]{1,32}."),
